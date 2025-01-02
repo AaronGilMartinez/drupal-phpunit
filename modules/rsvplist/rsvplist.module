@@ -1,0 +1,21 @@
+<?php
+
+/**
+ * @file
+ * Hooks and theme integration for the RSVP list module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function rsvplist_theme(): array {
+  return [
+    'rsvplist_add_link' => [
+      'variables' => [
+        'title' => '',
+        'url' => '',
+        'attributes' => [],
+      ],
+    ],
+  ];
+}

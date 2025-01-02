@@ -1,0 +1,21 @@
+{
+    "name": "custom/drupal-phpunit-workshop",
+    "type": "project",
+    "description": "Drupal workshop project for teaching PHPUnit with a custom example module.",
+    "minimum-stability": "alpha",
+    "require-dev": {
+        "drush/drush": "^13"
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://packages.drupal.org/8"
+        }
+    ],
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": false,
+            "tbachert/spi": false
+        }
+    }
+}
