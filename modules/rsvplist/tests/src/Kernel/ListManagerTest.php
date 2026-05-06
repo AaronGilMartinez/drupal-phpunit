@@ -33,12 +33,17 @@ class ListManagerTest extends KernelTestBase {
     $list = \Drupal::database()->select('rsvplist', 'l')->fields('l')->execute()->fetchAll();
     $this->assertCount(0, $list);
 
-    // TODO Workshop:
-    // 1. Load the list manager service from the container.
-    // 2. Insert one RSVP entry.
-    // 3. Query the rsvplist table again.
-    // 4. Assert that the inserted row matches the expected values.
-    $this->markTestIncomplete('Complete the kernel storage exercise.');
+    /** @var \Drupal\rsvplist\ListManagerInterface $list_manager */
+    $list_manager = $this->container->get('rsvplist.list_manager');
+    $list_manager->add('42', '7', 'test@example.com');
+
+    $list = \Drupal::database()->select('rsvplist', 'l')->fields('l')->execute()->fetchAll();
+    $this->assertCount(1, $list);
+    $row = reset($list);
+    $this->assertEquals('42', $row->nid);
+    $this->assertEquals('7', $row->uid);
+    $this->assertEquals('test@example.com', $row->mail);
+    $this->assertEquals(1234567890, $row->created);
   }
 
   /**
